@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/zod-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Zod 中文文档：以 TypeScript 为先的 schema 校验库，静态类型推断，零依赖，墨纸·朱砂刊物版式。"
+    />
+    <title>Zod 中文文档 · 以 TypeScript 为先的校验库</title>
+    <script>
+      // 主题前置：在首帧前定调，避免闪白/闪黑
+      (function () {
+        try {
+          var stored = localStorage.getItem("zod-cn-theme");
+          var dark =
+            stored === "dark" ||
+            (!stored &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

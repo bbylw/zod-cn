@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* 以 .dark 类驱动暗色（脚本在首帧前写入 <html class="dark">） */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   墨纸·朱砂 设计令牌
+   纸 = 暖调宣纸底，墨 = 近黑暖墨，朱砂 = 单一强调色
+   明暗两套共用同一语义变量，切换只在 :root / .dark 覆盖
+   ============================================================ */
+@theme {
+  /* 字体族：Latin 优先 Fraunces，CJK 回落思源宋体；代码优先 JetBrains Mono */
+  --font-display: "Fraunces Variable", "Noto Serif SC", ui-serif, serif;
+  --font-serif: "Noto Serif SC", "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular",
+    monospace;
+
+  /* 尺度 */
+  --text-2xs: 0.72rem;
+  --radius-none: 0px;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #ece3d0; /* 宣纸底 */
+  --paper-raised: #f4ecdb; /* 卡片/浮起 */
+  --paper-sunken: #e2d7bf; /* 凹陷/代码底 */
+  --rule: #d6c9ac; /* 细线 */
+  --rule-soft: #e0d5ba;
+
+  --ink: #211d17; /* 正文墨 */
+  --ink-strong: #14110d; /* 大标题 */
+  --ink-muted: #6d6350; /* 次要说明 */
+  --ink-faint: #8f846c; /* 更弱标签 */
+
+  --cinnabar: #b4361f; /* 朱砂主强调 */
+  --cinnabar-deep: #8f2a17; /* 按下/悬停 */
+  --cinnabar-wash: #f0dccf; /* 朱砂淡底 */
+
+  /* 代码高亮（明） */
+  --code-key: #9c2c17;
+  --code-str: #4a6b32;
+  --code-num: #8a5a12;
+  --code-com: #94876e;
+  --code-fn: #2f5d6b;
+  --code-punc: #5b5340;
+
+  --shadow-card: 0 1px 0 rgba(33, 29, 23, 0.04),
+    0 14px 34px -22px rgba(33, 29, 23, 0.42);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: #16130d; /* 墨底 */
+  --paper-raised: #201c14;
+  --paper-sunken: #100d09;
+  --rule: #35301f;
+  --rule-soft: #272317;
+
+  --ink: #e7ddc7;
+  --ink-strong: #f6efdd;
+  --ink-muted: #a89b7f;
+  --ink-faint: #857a60;
+
+  --cinnabar: #e5573a; /* 暗底提亮的朱砂 */
+  --cinnabar-deep: #f27051;
+  --cinnabar-wash: #2a1c15;
+
+  --code-key: #ef6a4a;
+  --code-str: #a7c585;
+  --code-num: #d7a24a;
+  --code-com: #6f6549;
+  --code-fn: #74b3c4;
+  --code-punc: #b4a888;
+
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3),
+    0 18px 40px -24px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--paper-raised);
+  --color-sunken: var(--paper-sunken);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-deep: var(--cinnabar-deep);
+  --color-cinnabar-wash: var(--cinnabar-wash);
+}
+
+/* ============================================================
+   基底
+   ============================================================ */
+* {
+  border-color: var(--rule);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  -webkit-text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-feature-settings: "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--cinnabar);
+  color: var(--paper-raised);
+}
+
+/* 朱砂细 Scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink-muted) 55%, transparent);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cinnabar);
+  background-clip: content-box;
+}
+
+/* ============================================================
+   纸纹肌理：固定、pointer-events-none，绝不挂在滚动容器上
+   ============================================================ */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+.dark .paper-grain {
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
+/* ============================================================
+   排版元件
+   ============================================================ */
+.rule-band {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--cinnabar) 0 34%,
+    transparent 34% 40%,
+    var(--ink) 40% 46%,
+    transparent 46% 52%,
+    var(--cinnabar) 52% 100%
+  );
+}
+
+/* 竖排刊眉（装饰，仅桌面；非滥用旋转文本，作单一书脊符号） */
+.vertical-tag {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.35em;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rule) 12%,
+    var(--rule) 88%,
+    transparent
+  );
+}
+
+/* 朱砂印：一枚真正的印章符号，非彩色状态点 */
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  background: var(--cinnabar);
+  color: var(--paper-raised);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--paper-raised) 45%, transparent);
+  transform: rotate(-4deg);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   代码块
+   ============================================================ */
+.code-surface {
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+pre.hljs {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.7;
+  color: var(--ink);
+  tab-size: 2;
+}
+.hljs-keyword,
+.hljs-built_in,
+.hljs-title.class_ {
+  color: var(--code-key);
+  font-style: normal;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--code-str);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--code-num);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-com);
+  font-style: italic;
+}
+.hljs-title.function_,
+.hljs-attr,
+.hljs-params,
+.hljs-property {
+  color: var(--code-fn);
+}
+.hljs-punctuation,
+.hljs-operator,
+.hljs-tag,
+.hljs-name {
+  color: var(--code-punc);
+}
+.hljs-meta {
+  color: var(--ink-faint);
+}
+
+/* 行内 code */
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--cinnabar-wash);
+  color: var(--cinnabar);
+  padding: 0.08em 0.4em;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--cinnabar) 20%, transparent);
+}
+.dark :not(pre) > code {
+  color: color-mix(in srgb, var(--cinnabar) 82%, white);
+}
+
+/* 正文内的链接 */
+.prose-doc a {
+  color: var(--cinnabar);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.prose-doc a:hover {
+  color: var(--ink-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

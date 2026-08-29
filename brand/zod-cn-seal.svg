@@ -1,0 +1,58 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zod 中文">
+  <defs>
+    <!-- 朱砂石面：斜向渐变，从亮到深 -->
+    <linearGradient id="plate" x1="6" y1="6" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#CE4530" />
+      <stop offset="0.5" stop-color="#B4361F" />
+      <stop offset="1" stop-color="#8A2716" />
+    </linearGradient>
+    <!-- 石面高光：左上受光、右下压暗 -->
+    <radialGradient id="sheen" cx="0.34" cy="0.28" r="0.95">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.05" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.14" />
+    </radialGradient>
+    <!-- 阴刻内阴影：让 Z 像刻进石里 -->
+    <filter id="carve" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dx="0" dy="1.2" />
+      <feGaussianBlur stdDeviation="0.6" result="off" />
+      <feComposite in="SourceGraphic" in2="off" operator="out" result="inv" />
+      <feFlood flood-color="#5E1809" flood-opacity="0.55" />
+      <feComposite in2="inv" operator="in" />
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- 印体 -->
+  <rect x="3" y="3" width="94" height="94" rx="22" fill="url(#plate)" />
+  <rect x="3" y="3" width="94" height="94" rx="22" fill="url(#sheen)" />
+  <!-- 印缘细边 -->
+  <rect x="3.75" y="3.75" width="92.5" height="92.5" rx="21.25" stroke="#F4ECDB" stroke-opacity="0.18" stroke-width="1.5" />
+
+  <!-- 内框（印面界格） -->
+  <rect x="14" y="14" width="72" height="72" rx="13" stroke="#F4ECDB" stroke-opacity="0.82" stroke-width="2.4" />
+
+  <!-- 阴刻 Z（纸白），微旋 -2° 取手工落刀气韵 -->
+  <g transform="rotate(-2 50 50)" filter="url(#carve)">
+    <g fill="#F4ECDB">
+      <!-- 上横 -->
+      <rect x="30" y="31" width="40" height="11" rx="1.5" />
+      <!-- 下横 -->
+      <rect x="30" y="58" width="40" height="11" rx="1.5" />
+      <!-- 斜笔 -->
+      <path d="M58 42 L70 42 L42 58 L30 58 Z" />
+      <!-- 左上衬脚 -->
+      <rect x="30" y="31" width="5.5" height="16" rx="1.2" />
+      <!-- 右下衬脚 -->
+      <rect x="64.5" y="53" width="5.5" height="16" rx="1.2" />
+    </g>
+  </g>
+
+  <!-- 石面斑驳：极淡的朱砂颗粒，暗示印泥质感 -->
+  <g fill="#F4ECDB" opacity="0.1">
+    <circle cx="24" cy="72" r="1.1" />
+    <circle cx="76" cy="26" r="0.9" />
+    <circle cx="68" cy="78" r="1.2" />
+    <circle cx="22" cy="24" r="0.8" />
+  </g>
+</svg>
