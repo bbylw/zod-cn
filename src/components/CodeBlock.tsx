@@ -41,9 +41,14 @@ export default function CodeBlock({
         <button
           type="button"
           onClick={copy}
-          className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[0.68rem] text-[#a9bad8] transition-colors duration-150 hover:border-brand-2/60 hover:text-white active:translate-y-[1px]"
+          aria-label="复制代码"
+          className={`rounded-md border px-2 py-0.5 text-[0.68rem] transition-colors duration-150 active:translate-y-[1px] ${
+            copied
+              ? "border-ok/40 bg-ok/10 text-ok"
+              : "border-white/10 bg-white/5 text-[#a9bad8] hover:border-brand-2/60 hover:text-white"
+          }`}
         >
-          {copied ? "已复制 ✓" : "复制"}
+          <span aria-live="polite">{copied ? "已复制 ✓" : "复制"}</span>
         </button>
       </figcaption>
       <pre className="hljs">

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as z from "zod";
 import { highlight } from "../lib/highlight";
 import CodeBlock from "./CodeBlock";
@@ -134,6 +134,8 @@ export default function Playground() {
   const [presetId, setPresetId] = useState(PRESETS[0].id);
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
   const [text, setText] = useState(preset.input);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const outcome: Outcome = useMemo(() => {
     let input: unknown;
@@ -157,11 +159,35 @@ export default function Playground() {
     };
   }, [preset, text]);
 
+  useEffect(() => {
+    setCopied(false);
+  }, [text, presetId]);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
   function pick(id: string) {
     const next = PRESETS.find((p) => p.id === id);
     if (!next) return;
     setPresetId(id);
     setText(next.input);
+  }
+
+  async function copyOutput() {
+    if (outcome.kind !== "ok") return;
+    try {
+      await navigator.clipboard.writeText(
+        JSON.stringify(outcome.data, null, 2),
+      );
+      setCopied(true);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* 剪贴板不可用时静默降级 */
+    }
   }
 
   const status =
@@ -184,17 +210,17 @@ export default function Playground() {
   return (
     <section
       id="playground"
-      className="relative mx-auto max-w-[1200px] scroll-mt-24 px-5 py-20 sm:px-8"
+      className="relative mx-auto max-w-[1200px] scroll-mt-20 px-5 py-20 sm:px-8"
     >
       <Reveal>
         <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-brand-2">
           Live Playground
         </p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-[2rem] font-bold tracking-tight text-ink-strong md:text-[2.5rem]">
+          <h2 className="text-balance font-display text-[2rem] font-bold tracking-tight text-ink-strong md:text-[2.5rem]">
             在线演练场
           </h2>
-          <p className="max-w-[46ch] text-[0.93rem] leading-[1.8] text-muted">
+          <p className="max-w-[48ch] text-pretty text-[0.93rem] leading-[1.8] text-muted">
             不离开页面就能试：修改左侧 JSON，右侧立刻显示校验结果与问题详情。底层运行的就是{" "}
             <span className="font-mono text-ink-strong">zod@4.6.7</span>。
           </p>
@@ -203,19 +229,23 @@ export default function Playground() {
 
       <Reveal delay={0.08} className="card mt-8 overflow-hidden">
         {/* 顶部工具条 */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-panel-2 px-4 py-3">
-          <span className="mr-1 flex gap-1.5" aria-hidden>
+        <div className="flex items-center gap-2 border-b border-line bg-panel-2 px-3 py-2.5 sm:px-4">
+          <span className="mr-1 hidden shrink-0 gap-1.5 sm:flex" aria-hidden>
             <span className="h-2.5 w-2.5 rounded-full bg-err/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-warn/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-ok/70" />
           </span>
-          <div className="flex flex-wrap gap-1.5">
+          <div
+            aria-label="示例选择"
+            className="scrollbar-none mask-fade-r flex min-w-0 flex-1 items-center gap-1 overflow-x-auto pr-4"
+          >
             {PRESETS.map((p) => (
               <button
                 key={p.id}
                 type="button"
+                aria-pressed={p.id === presetId}
                 onClick={() => pick(p.id)}
-                className={`rounded-lg px-3 py-1.5 text-[0.8rem] font-medium transition-all duration-150 ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[0.8rem] font-medium transition-all duration-150 ${
                   p.id === presetId
                     ? "bg-gradient-to-r from-brand to-brand-2 text-white shadow-[0_6px_16px_-8px_var(--brand)]"
                     : "text-muted hover:bg-wash hover:text-ink-strong"
@@ -228,15 +258,16 @@ export default function Playground() {
           <button
             type="button"
             onClick={() => setText(preset.input)}
-            className="ml-auto rounded-lg border border-line px-2.5 py-1.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-brand/50 hover:text-ink-strong"
+            disabled={text === preset.input}
+            className="shrink-0 whitespace-nowrap rounded-lg border border-line px-2.5 py-1.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-brand/50 hover:text-ink-strong disabled:cursor-not-allowed disabled:opacity-40"
           >
             重置示例
           </button>
         </div>
 
-        <div className="grid lg:grid-cols-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* 左：schema 与输入 */}
-          <div className="min-w-0 border-b border-line p-4 sm:p-5 lg:border-b-0 lg:border-r">
+          <div className="flex min-w-0 flex-col border-b border-line p-4 sm:p-5 lg:border-b-0 lg:border-r">
             <p className="mb-1 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint">
               01 · Schema 定义
             </p>
@@ -245,30 +276,42 @@ export default function Playground() {
               label={`${preset.id}.schema.ts`}
               className="my-3"
             />
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-2 flex items-center justify-between">
               <label
                 htmlFor="playground-input"
                 className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint"
               >
                 02 · 输入 JSON（可编辑）
               </label>
+              <span className="font-mono text-[0.66rem] text-faint">
+                {text.length} 字符
+              </span>
             </div>
             <textarea
               id="playground-input"
               spellCheck={false}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="field mt-2 h-48 resize-y p-3"
+              aria-describedby="playground-hint"
+              className="field mt-2 min-h-44 flex-1 resize-y p-3"
             />
+            <p
+              id="playground-hint"
+              className="mt-2 text-[0.72rem] leading-relaxed text-faint"
+            >
+              编辑后自动校验，也可以粘贴任意 JSON 试试。
+            </p>
           </div>
 
           {/* 右：结果 */}
           <div className="flex min-w-0 flex-col p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint">
                 03 · 解析结果
               </p>
               <span
+                role="status"
+                aria-live="polite"
                 className={`inline-flex items-center gap-1.5 rounded-full border border-current/20 bg-panel-2 px-2.5 py-1 font-mono text-[0.72rem] font-medium ${status.cls}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
@@ -276,7 +319,7 @@ export default function Playground() {
               </span>
             </div>
 
-            <div className="mt-3 flex-1">
+            <div className="mt-3 min-h-[188px] flex-1">
               {outcome.kind === "json-error" && (
                 <div className="rounded-xl border border-warn/30 bg-panel-2 p-4 text-[0.85rem] leading-relaxed text-ink">
                   <p className="font-medium text-warn">JSON 无法解析</p>
@@ -288,6 +331,19 @@ export default function Playground() {
 
               {outcome.kind === "ok" && (
                 <div className="overflow-hidden rounded-xl border border-ok/25 bg-ok-wash">
+                  <div className="flex items-center justify-between gap-2 border-b border-ok/20 px-3 py-1.5 font-mono text-[0.66rem] text-ok">
+                    <span className="flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+                      validated output
+                    </span>
+                    <button
+                      type="button"
+                      onClick={copyOutput}
+                      className="rounded-md border border-ok/25 px-2 py-0.5 text-[0.66rem] text-ok transition-colors hover:bg-ok/10"
+                    >
+                      {copied ? "已复制 ✓" : "复制"}
+                    </button>
+                  </div>
                   <pre className="hljs !bg-transparent !text-[0.78rem]">
                     <code
                       dangerouslySetInnerHTML={{
@@ -325,14 +381,10 @@ export default function Playground() {
 
             {/* 推断类型 */}
             <div className="mt-5">
-              <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint">
+              <p className="mb-2 font-mono text-[0.68rem] tracking-[0.02em] text-faint normal-case">
                 z.infer&lt;typeof Schema&gt;
               </p>
-              <CodeBlock
-                code={preset.typeSrc}
-                label="输出类型"
-                className="my-0"
-              />
+              <CodeBlock code={preset.typeSrc} label="输出类型" className="my-0" />
             </div>
           </div>
         </div>

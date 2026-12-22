@@ -1,4 +1,11 @@
-import { isValidElement, useMemo, useState, type ReactNode } from "react";
+import {
+  isValidElement,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { GROUPS } from "../content";
 
 /* 把章节正文（含代码示例）摊平成可搜索文本 */
@@ -44,6 +51,30 @@ export default function Sidebar({
   onNavigate?: () => void;
 }) {
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // 按 "/" 聚焦侧栏搜索框（仅对当前可见的搜索框生效）
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = inputRef.current;
+      if (!el || el.offsetParent === null) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      el.focus();
+      el.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -57,6 +88,12 @@ export default function Sidebar({
       ),
     })).filter((g) => g.sections.length > 0);
   }, [query]);
+
+  const resultCount = useMemo(
+    () => filtered.reduce((n, g) => n + g.sections.length, 0),
+    [filtered],
+  );
+  const searching = query.trim().length > 0;
 
   return (
     <nav aria-label="文档目录" className="pb-10">
@@ -77,20 +114,64 @@ export default function Sidebar({
           />
         </svg>
         <input
+          ref={inputRef}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              setQuery("");
+              e.currentTarget.blur();
+            }
+          }}
           placeholder="搜索章节 / API…"
-          className="h-9 w-full rounded-lg border border-line bg-panel-2 pl-9 pr-3 text-[0.82rem] text-ink-strong placeholder:text-faint focus:border-brand focus:outline-none"
+          className="h-9 w-full rounded-lg border border-line bg-panel-2 pl-9 pr-9 text-[0.82rem] text-ink-strong transition-colors placeholder:text-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 [&::-webkit-search-cancel-button]:hidden"
         />
+        {query ? (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              inputRef.current?.focus();
+            }}
+            aria-label="清空搜索"
+            className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-md text-faint transition-colors hover:bg-wash hover:text-ink-strong"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path
+                d="m6 6 12 12M18 6 6 18"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        ) : (
+          <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[0.64rem] text-faint lg:block">
+            /
+          </kbd>
+        )}
       </label>
+
+      {searching && (
+        <p className="mt-2.5 px-1 font-mono text-[0.68rem] text-faint" aria-live="polite">
+          {resultCount > 0 ? `找到 ${resultCount} 个章节` : "没有匹配结果"}
+        </p>
+      )}
 
       <div className="mt-5 space-y-5">
         {filtered.length === 0 && (
-          <p className="px-1 text-[0.82rem] leading-relaxed text-faint">
-            没有匹配的章节。试试 <span className="font-mono">validate</span> 或{" "}
-            <span className="font-mono">iban</span>。
-          </p>
+          <div className="rounded-xl border border-dashed border-line px-3.5 py-4 text-[0.82rem] leading-relaxed text-faint">
+            试试 <span className="font-mono text-muted">validate</span> 或{" "}
+            <span className="font-mono text-muted">iban</span>。
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="mt-2 block text-[0.76rem] font-medium text-brand-2 hover:underline"
+            >
+              清空搜索
+            </button>
+          </div>
         )}
         {filtered.map((g) => (
           <div key={g.id}>

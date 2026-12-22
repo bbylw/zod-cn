@@ -69,8 +69,8 @@
 
   --ink: #34415a;
   --ink-strong: #0a1222;
-  --muted: #5e6d87;
-  --faint: #8b98ad;
+  --muted: #5a6982;
+  --faint: #77869f;
 
   --brand: #2f5cf0;
   --brand-2: #0e9fe6;
@@ -116,8 +116,8 @@
 
   --ink: #bccbe3;
   --ink-strong: #f3f7ff;
-  --muted: #8698b6;
-  --faint: #5b6c8a;
+  --muted: #8c9ebb;
+  --faint: #697b9b;
 
   --brand: #5b86ff;
   --brand-2: #45c8ff;
@@ -267,6 +267,17 @@ body {
   );
 }
 
+.mask-fade-r {
+  -webkit-mask-image: linear-gradient(to right, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, black 82%, transparent 100%);
+}
+@media (min-width: 640px) {
+  .mask-fade-r {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 .grad-text {
   background-image: linear-gradient(
     100deg,
@@ -297,10 +308,46 @@ body {
     box-shadow 0.25s ease;
 }
 
+.card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at 18% 0%,
+    color-mix(in srgb, var(--brand) 10%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
 .card-hover:hover {
   border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-float);
+}
+
+.card-hover:hover::before {
+  opacity: 1;
+}
+
+.card-hover:focus-within {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+}
+
+.chip {
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+a.chip:hover {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  color: var(--ink-strong);
+  background: var(--wash);
 }
 
 .chip {
@@ -429,6 +476,15 @@ pre.hljs {
   line-height: 1.75;
   color: var(--code-fg);
   tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 170, 255, 0.28) transparent;
+}
+pre.hljs::-webkit-scrollbar {
+  height: 6px;
+}
+pre.hljs::-webkit-scrollbar-thumb {
+  background: rgba(140, 170, 255, 0.28);
+  border: 0;
 }
 .hljs-keyword,
 .hljs-built_in,
@@ -527,6 +583,25 @@ pre.hljs {
   outline: none;
   border-color: var(--brand);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+/* 跳到正文 */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--brand);
+  color: var(--ink-strong);
+  font-size: 0.85rem;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {

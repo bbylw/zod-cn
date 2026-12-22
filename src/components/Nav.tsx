@@ -54,10 +54,37 @@ export default function Nav({ route }: { route: Route }) {
     return () => window.removeEventListener("hashchange", close);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  function isActive(match: (typeof LINKS)[number]["match"]) {
+    const anchor = route.anchor ?? "";
+    if (match === "landing") return route.view === "landing" && !route.anchor;
+    if (match === "playground")
+      return route.view === "landing" && anchor === "playground";
+    if (match === "latest")
+      return (
+        route.view === "docs" &&
+        ["release-4-6", "migration-notes"].includes(anchor)
+      );
+    if (match === "docs")
+      return (
+        route.view === "docs" &&
+        !["release-4-6", "migration-notes"].includes(anchor)
+      );
+    return false;
+  }
+
   return (
     <header className="glass sticky top-0 z-50 border-b border-line">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-5 sm:px-8">
-        <a href="#/" className="group flex items-center gap-2.5">
+        <a href="#/" className="group flex items-center gap-2.5" aria-label="Zod 首页">
           <img
             src="/zod-logo.svg"
             alt=""
@@ -70,35 +97,23 @@ export default function Nav({ route }: { route: Route }) {
 
         <nav aria-label="主要导航" className="ml-6 hidden items-center gap-1 md:flex">
           {LINKS.map((link) => {
-            const isActive =
-              link.match === "landing"
-                ? route.view === "landing" && !route.anchor
-                : link.match === "docs"
-                  ? route.view === "docs" &&
-                    !["release-4-6", "migration-notes"].includes(
-                      route.anchor ?? "",
-                    )
-                  : link.match === "latest"
-                    ? route.view === "docs" &&
-                      ["release-4-6", "migration-notes"].includes(
-                        route.anchor ?? "",
-                      )
-                    : false;
+            const active = isActive(link.match);
             return (
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={`relative rounded-lg px-3 py-1.5 text-[0.9rem] transition-colors duration-150 ${
-                  isActive
+                  active
                     ? "text-ink-strong"
                     : "text-muted hover:text-ink-strong"
                 }`}
               >
                 {link.label}
-                {isActive && (
+                {active && (
                   <span
                     aria-hidden
-                    className="absolute inset-x-3 -bottom-[13px] h-[2px] rounded-full bg-gradient-to-r from-brand-2 to-brand"
+                    className="absolute inset-x-3 -bottom-[13px] h-[2px] rounded-full bg-gradient-to-r from-brand-2 to-brand shadow-[0_0_10px_var(--brand)]"
                   />
                 )}
               </a>
@@ -107,16 +122,24 @@ export default function Nav({ route }: { route: Route }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel-2 px-2.5 py-1 font-mono text-[0.68rem] text-muted lg:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+          <a
+            href="#/docs/release-4-6"
+            aria-label={`当前同步 Zod ${DOCS_VERSION}，查看更新日志`}
+            className="hidden items-center gap-1.5 rounded-full border border-line bg-panel-2 px-2.5 py-1 font-mono text-[0.68rem] text-muted transition-colors hover:border-brand/50 hover:text-ink-strong lg:flex"
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-ok" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ok" />
+            </span>
             v{DOCS_VERSION}
-          </span>
+          </a>
 
           <button
             type="button"
             onClick={toggle}
             aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-panel-2 text-muted transition-colors duration-150 hover:border-brand/50 hover:text-brand-2"
+            title={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-panel-2 text-muted transition-all duration-150 hover:-translate-y-px hover:border-brand/50 hover:text-brand-2 active:translate-y-0"
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -125,7 +148,7 @@ export default function Nav({ route }: { route: Route }) {
             href={UPSTREAM_REPO}
             target="_blank"
             rel="noreferrer"
-            className="hidden h-9 items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 text-[0.82rem] font-medium text-ink-strong transition-colors duration-150 hover:border-brand/50 sm:flex"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 text-[0.82rem] font-medium text-ink-strong transition-all duration-150 hover:-translate-y-px hover:border-brand/50 active:translate-y-0 sm:flex"
           >
             <StarIcon />
             GitHub
@@ -134,9 +157,10 @@ export default function Nav({ route }: { route: Route }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label="打开菜单"
+            aria-label={open ? "关闭菜单" : "打开菜单"}
             aria-expanded={open}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-panel-2 text-muted md:hidden"
+            aria-controls="mobile-nav"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-panel-2 text-muted transition-colors hover:border-brand/50 hover:text-ink-strong md:hidden"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden>
               {open ? (
@@ -161,32 +185,54 @@ export default function Nav({ route }: { route: Route }) {
 
       {open && (
         <nav
+          id="mobile-nav"
           aria-label="移动端导航"
-          className="border-t border-line bg-panel px-5 py-3 md:hidden"
+          className="border-t border-line bg-panel px-5 pb-4 pt-3 md:hidden"
         >
           <ul className="space-y-1">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-[0.95rem] text-ink transition-colors hover:bg-wash hover:text-ink-strong"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li>
+            {LINKS.map((link) => {
+              const active = isActive(link.match);
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[0.95rem] transition-colors ${
+                      active
+                        ? "bg-wash font-medium text-ink-strong"
+                        : "text-ink hover:bg-wash hover:text-ink-strong"
+                    }`}
+                  >
+                    {link.label}
+                    {active && (
+                      <span
+                        aria-hidden
+                        className="h-1.5 w-1.5 rounded-full bg-brand-2"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+            <li className="pt-1">
               <a
                 href={UPSTREAM_REPO}
                 target="_blank"
                 rel="noreferrer"
-                className="block rounded-lg px-3 py-2 text-[0.95rem] text-muted"
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-[0.95rem] text-muted"
               >
-                GitHub 仓库 ↗
+                GitHub 仓库
+                <span aria-hidden className="font-mono text-[0.75rem]">
+                  ↗
+                </span>
               </a>
             </li>
           </ul>
+          <div className="mt-2 flex items-center gap-2 border-t border-line px-3 pt-3 font-mono text-[0.68rem] text-faint">
+            <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+            当前同步 v{DOCS_VERSION}
+          </div>
         </nav>
       )}
     </header>

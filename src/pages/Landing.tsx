@@ -25,7 +25,7 @@ const INSTALL_CMD = "npm install zod";
 const STATS = [
   { value: "2kb", label: "核心包 gzip 体积" },
   { value: "0", label: "外部依赖" },
-  { value: "35×", label: "编译后 validate 提速" },
+  { value: "35×", label: "编译后校验提速" },
   { value: `v${DOCS_VERSION}`, label: "已同步上游版本" },
 ];
 
@@ -114,7 +114,7 @@ function Hero() {
         <div className="absolute bottom-[-160px] left-1/3 h-[360px] w-[360px] rounded-full bg-brand-3/15 blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-x-12 gap-y-14 px-5 pb-16 pt-16 sm:px-8 md:pt-24 lg:grid-cols-[1.06fr_0.94fr]">
+      <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-x-12 gap-y-14 px-5 pb-16 pt-16 sm:px-8 md:pt-24 lg:grid-cols-[1.06fr_0.94fr]">
         <div className="min-w-0">
           <FadeIn>
             <a
@@ -131,7 +131,7 @@ function Hero() {
           </FadeIn>
 
           <FadeIn delay={0.06}>
-            <h1 className="mt-6 font-display text-[2.65rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink-strong sm:text-[3.3rem] md:text-[3.9rem]">
+            <h1 className="mt-6 font-display text-[2.1rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink-strong min-[380px]:text-[2.65rem] sm:text-[3.3rem] md:text-[3.9rem]">
               把不确定的数据，
               <br />
               <span className="grad-text">变成确定的类型。</span>
@@ -139,7 +139,7 @@ function Hero() {
           </FadeIn>
 
           <FadeIn delay={0.12}>
-            <p className="mt-5 max-w-[46ch] text-[1.02rem] leading-[1.85] text-muted md:text-[1.08rem]">
+            <p className="mt-5 max-w-[46ch] text-pretty text-[1.02rem] leading-[1.85] text-muted md:text-[1.08rem]">
               定义一次 schema，同时得到运行时校验与静态类型推断。零依赖、可提前编译，从表单到 API
               边界，一套模型管到底。
             </p>
@@ -166,12 +166,20 @@ function Hero() {
             <button
               type="button"
               onClick={copy}
-              className="group mt-6 inline-flex h-11 items-center gap-2.5 rounded-xl border border-line bg-panel/70 px-4 font-mono text-[0.82rem] text-ink backdrop-blur transition-colors hover:border-brand/50"
+              title="点击复制安装命令"
+              className="group mt-6 inline-flex h-11 items-center gap-2.5 rounded-xl border border-line bg-panel/70 px-4 font-mono text-[0.82rem] text-ink backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 active:translate-y-0"
               aria-label="复制安装命令"
             >
               <span className="text-brand-2">$</span>
               <span>{INSTALL_CMD}</span>
-              <span className="ml-1 text-[0.7rem] text-faint group-hover:text-brand-2">
+              <span
+                aria-live="polite"
+                className={`ml-1 text-[0.7rem] transition-colors ${
+                  copied
+                    ? "text-ok"
+                    : "text-faint group-hover:text-brand-2"
+                }`}
+              >
                 {copied ? "已复制 ✓" : "复制"}
               </span>
             </button>
@@ -180,11 +188,11 @@ function Hero() {
           <FadeIn delay={0.3}>
             <dl className="mt-10 grid max-w-[520px] grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
               {STATS.map((s) => (
-                <div key={s.label} className="bg-panel/85 px-3 py-3 backdrop-blur">
-                  <dt className="font-display text-xl font-bold tracking-tight text-ink-strong">
+                <div key={s.label} className="bg-panel/85 px-3.5 py-3 backdrop-blur">
+                  <dt className="font-display text-xl font-bold tabular-nums tracking-tight text-ink-strong">
                     {s.value}
                   </dt>
-                  <dd className="mt-0.5 text-[0.68rem] leading-snug text-faint">
+                  <dd className="mt-1 text-[0.7rem] leading-snug text-muted">
                     {s.label}
                   </dd>
                 </div>
@@ -252,20 +260,26 @@ function Features() {
       id="features"
       className="relative mx-auto max-w-[1200px] scroll-mt-24 px-5 py-20 sm:px-8"
     >
-      <Reveal>
-        <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-brand-2">
-          Why Zod
-        </p>
-        <h2 className="mt-2 max-w-[18ch] font-display text-[2rem] font-bold leading-tight tracking-tight text-ink-strong md:text-[2.5rem]">
-          小体积，强类型，快校验。
-        </h2>
-        <p className="mt-3 max-w-[58ch] text-[0.96rem] leading-[1.85] text-muted">
-          从 4.0 的完全重写到 4.6 的 AOT 编译与布尔快检，Zod
-          一直在把「校验」变成几乎零成本的默认选项。
-        </p>
+      <Reveal className="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-brand-2">
+            Why Zod
+          </p>
+          <h2 className="mt-2 font-display text-[1.75rem] font-bold leading-tight tracking-tight text-ink-strong sm:max-w-[18ch] sm:text-[2rem] md:text-[2.5rem]">
+            小体积，强类型，<br className="sm:hidden" />快校验。
+          </h2>
+          <p className="mt-3 max-w-[58ch] text-pretty text-[0.96rem] leading-[1.85] text-muted">
+            从 4.0 的完全重写到 4.6 的 AOT 编译与布尔快检，Zod
+            一直在把「校验」变成几乎零成本的默认选项。
+          </p>
+        </div>
+        <a href="#/docs/what-is-zod" className="btn-ghost !h-10 shrink-0 !text-[0.86rem]">
+          阅读文档
+          <span aria-hidden>→</span>
+        </a>
       </Reveal>
 
-      <div className="mt-10 grid gap-4 lg:grid-cols-6">
+      <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-6">
         {/* AOT 编译 */}
         <Reveal className="lg:col-span-3" delay={0.02}>
           <div className="card card-hover h-full p-6">
@@ -280,22 +294,22 @@ function Features() {
                 <p className="text-[0.82rem] text-faint">Zod 4.5 旗舰特性</p>
               </div>
             </div>
-            <p className="mt-4 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-4 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               在进程内把 schema 编译成快速通道。有效输入走编译路径，无效输入回退到普通解析器，错误报告完全一致。
             </p>
             <div className="mt-5 space-y-2.5">
               {bars.map((b) => (
                 <div key={b.label} className="flex items-center gap-3">
-                  <span className="w-28 shrink-0 text-right font-mono text-[0.7rem] text-muted">
+                  <span className="w-28 shrink-0 text-right text-[0.72rem] text-muted">
                     {b.label}
                   </span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-panel-2">
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-panel-2 ring-1 ring-inset ring-line">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2"
+                      className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2 transition-[width] duration-700"
                       style={{ width: `${(b.value / 9) * 100}%` }}
                     />
                   </div>
-                  <span className="w-10 shrink-0 font-mono text-[0.72rem] font-medium text-ink-strong">
+                  <span className="w-10 shrink-0 font-mono text-[0.72rem] font-medium tabular-nums text-ink-strong">
                     {b.text}
                   </span>
                 </div>
@@ -309,7 +323,7 @@ function Features() {
 
         {/* validate */}
         <Reveal className="lg:col-span-3" delay={0.06}>
-          <div className="card card-hover relative h-full overflow-hidden p-6">
+          <div className="card card-hover relative flex h-full flex-col overflow-hidden p-6">
             <div
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-2/20 blur-3xl"
@@ -335,10 +349,10 @@ function Features() {
                 更快地拒绝无效输入。
               </p>
             </div>
-            <p className="relative mt-4 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="relative mt-4 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               不构造结果对象，也不聚合完整错误；遇到第一个问题就短路。返回类型是输入类型的类型守卫，还能直接收窄变量。
             </p>
-            <div className="relative mt-5 flex flex-wrap gap-2">
+            <div className="relative mt-auto flex flex-wrap gap-2 pt-5">
               {["未编译 5.9×", "短路返回", "validateAsync()", "类型收窄"].map(
                 (t) => (
                   <span key={t} className="chip">
@@ -359,13 +373,15 @@ function Features() {
             <h3 className="mt-4 font-display text-[1.08rem] font-bold text-ink-strong">
               静态类型推断
             </h3>
-            <p className="mt-2 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-2 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               一份 schema 同时是运行时校验器与 TypeScript
               类型来源，不再手写两份并担心它们走样。
             </p>
-            <code className="mt-4 block rounded-lg border border-line bg-panel-2 px-3 py-2 font-mono text-[0.74rem] text-brand-2">
-              type Player = z.infer&lt;typeof Player&gt;
-            </code>
+            <div className="mt-auto pt-4">
+              <code className="block overflow-x-auto rounded-lg border border-line bg-panel-2 px-3 py-2 font-mono text-[0.74rem] text-brand-2">
+                type Player = z.infer&lt;typeof Player&gt;
+              </code>
+            </div>
           </div>
         </Reveal>
 
@@ -378,11 +394,11 @@ function Features() {
             <h3 className="mt-4 font-display text-[1.08rem] font-bold text-ink-strong">
               零依赖 · 2kb 核心
             </h3>
-            <p className="mt-2 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-2 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               没有外部依赖，同时支持 Node.js、浏览器、边缘运行时与 Deno /
               Bun。核心包 gzip 后仅约 2kb。
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-auto flex flex-wrap gap-2 pt-4">
               {["Node.js", "Browser", "Workers", "Deno", "Bun"].map((t) => (
                 <span key={t} className="chip">
                   {t}
@@ -401,13 +417,13 @@ function Features() {
             <h3 className="mt-4 font-display text-[1.08rem] font-bold text-ink-strong">
               JSON Schema 双向转换
             </h3>
-            <p className="mt-2 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-2 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               <span className="font-mono text-[0.8rem] text-brand-2">toJSONSchema()</span>{" "}
               导出标准 JSON Schema；
               <span className="font-mono text-[0.8rem] text-brand-2">fromJSONSchema()</span>{" "}
               在 4.6 补齐了 6 个校验关键字。
             </p>
-            <p className="mt-4 font-mono text-[0.7rem] text-faint">
+            <p className="mt-auto pt-4 font-mono text-[0.7rem] text-faint">
               minProperties · uniqueItems · contains
             </p>
           </div>
@@ -422,11 +438,16 @@ function Features() {
             <h3 className="mt-4 font-display text-[1.08rem] font-bold text-ink-strong">
               Zod Mini 独立包
             </h3>
-            <p className="mt-2 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-2 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               函数式 API、对 tree-shaking 更友好。自 4.5 起以{" "}
               <span className="font-mono text-[0.8rem] text-brand-2">@zod/mini</span>{" "}
               独立发布，与主包同步发版。
             </p>
+            <div className="mt-auto pt-4">
+              <code className="block overflow-x-auto rounded-lg border border-line bg-panel-2 px-3 py-2 font-mono text-[0.74rem] text-brand-2">
+                import * as z from "@zod/mini"
+              </code>
+            </div>
           </div>
         </Reveal>
 
@@ -439,12 +460,14 @@ function Features() {
             <h3 className="mt-4 font-display text-[1.08rem] font-bold text-ink-strong">
               多语言错误信息
             </h3>
-            <p className="mt-2 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-2 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               内建语言包覆盖数十种语言，4.6 新增塔吉克语。也可以用统一的自定义错误函数完全接管文案。
             </p>
-            <code className="mt-4 block rounded-lg border border-line bg-panel-2 px-3 py-2 font-mono text-[0.74rem] text-brand-2">
-              z.config(z.locales.zhCN())
-            </code>
+            <div className="mt-auto pt-4">
+              <code className="block overflow-x-auto rounded-lg border border-line bg-panel-2 px-3 py-2 font-mono text-[0.74rem] text-brand-2">
+                z.config(z.locales.zhCN())
+              </code>
+            </div>
           </div>
         </Reveal>
 
@@ -462,11 +485,11 @@ function Features() {
                 <p className="text-[0.82rem] text-faint">从表单到后端框架，处处可见</p>
               </div>
             </div>
-            <p className="mt-4 text-[0.9rem] leading-[1.8] text-muted">
+            <p className="mt-4 text-pretty text-[0.9rem] leading-[1.8] text-muted">
               Zod 已是 TypeScript 生态里事实上的 schema 标准：路由校验、表单、ORM
               配置、AI 结构化输出，都能直接接入。
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-auto flex flex-wrap gap-2 pt-5">
               {[
                 "React Hook Form",
                 "Hono",
@@ -548,10 +571,10 @@ function Latest() {
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-brand-2">
               Changelog
             </p>
-            <h2 className="mt-2 font-display text-[2rem] font-bold tracking-tight text-ink-strong md:text-[2.5rem]">
+            <h2 className="mt-2 text-balance font-display text-[2rem] font-bold tracking-tight text-ink-strong md:text-[2.5rem]">
               已同步 Zod 4.6 全部更新
             </h2>
-            <p className="mt-3 max-w-[56ch] text-[0.96rem] leading-[1.85] text-muted">
+            <p className="mt-3 max-w-[60ch] text-pretty text-[0.96rem] leading-[1.85] text-muted">
               上游每次发布，我们都会补齐对应文档与示例。下面是 4.6 系列最值得上手的几项能力。
             </p>
           </div>
@@ -564,24 +587,38 @@ function Latest() {
           </a>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LATEST.map((item, i) => (
             <Reveal key={item.title} delay={0.03 * i}>
               <a
                 href={item.href}
-                className="card card-hover group block h-full p-5"
+                className="card card-hover group flex h-full flex-col p-5"
               >
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/25 bg-wash px-2.5 py-1 font-mono text-[0.68rem] text-brand dark:text-brand-2">
-                  v{item.tag}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/25 bg-wash px-2.5 py-1 font-mono text-[0.68rem] text-brand dark:text-brand-2">
+                    v{item.tag}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="font-mono text-[0.68rem] tabular-nums text-faint"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
                 <h3 className="mt-3.5 font-display text-[1.04rem] font-bold text-ink-strong transition-colors group-hover:text-brand dark:group-hover:text-brand-2">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[0.88rem] leading-[1.75] text-muted">
+                <p className="mt-2 text-pretty text-[0.88rem] leading-[1.75] text-muted">
                   {item.desc}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-[0.8rem] font-medium text-brand transition-transform group-hover:translate-x-0.5 dark:text-brand-2">
-                  阅读文档 <span aria-hidden>→</span>
+                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[0.8rem] font-medium text-brand dark:text-brand-2">
+                  阅读文档
+                  <span
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
                 </span>
               </a>
             </Reveal>
@@ -607,10 +644,13 @@ function CtaBand() {
         />
         <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <h2 className="max-w-[20ch] font-display text-[1.8rem] font-bold leading-tight tracking-tight text-ink-strong md:text-[2.2rem]">
+            <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-brand-2">
+              Get started
+            </p>
+            <h2 className="mt-2.5 max-w-[22ch] text-balance font-display text-[1.8rem] font-bold leading-tight tracking-tight text-ink-strong md:text-[2.2rem]">
               现在，把第一行 schema 写出来。
             </h2>
-            <p className="mt-3 max-w-[50ch] text-[0.95rem] leading-[1.8] text-muted">
+            <p className="mt-3 max-w-[52ch] text-pretty text-[0.95rem] leading-[1.8] text-muted">
               从「什么是 Zod」开始，十分钟读完上手所需的一切；也可以直接去演练场动手改 JSON。
             </p>
           </div>
@@ -635,7 +675,7 @@ function CtaBand() {
 
 export default function Landing() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="outline-none">
       <Hero />
       <Features />
       <Playground />

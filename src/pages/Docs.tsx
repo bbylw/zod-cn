@@ -51,8 +51,43 @@ function ReadingProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed inset-x-0 top-16 z-40 h-[2px] origin-left bg-gradient-to-r from-brand-2 via-brand to-brand-3"
+      className="fixed inset-x-0 top-16 z-40 h-[2px] origin-left bg-gradient-to-r from-brand-2 via-brand to-brand-3 shadow-[0_0_8px_var(--brand)]"
     />
+  );
+}
+
+function BackToTop() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 700);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="回到顶部"
+      tabIndex={show ? 0 : -1}
+      className={`glass fixed bottom-6 right-5 z-40 grid h-10 w-10 place-items-center rounded-full border border-line text-muted shadow-[var(--shadow-float)] transition-all duration-300 hover:border-brand/50 hover:text-brand-2 md:right-8 ${
+        show
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d="M12 19V5m0 0-6 6m6-6 6 6"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
   );
 }
 
@@ -85,18 +120,18 @@ export default function Docs({ route }: { route: Route }) {
   let counter = 0;
 
   return (
-    <main className="relative">
+    <main id="main" tabIndex={-1} className="relative outline-none">
       <ReadingProgress />
 
       <div className="mx-auto flex max-w-[1200px] gap-10 px-5 sm:px-8">
         {/* 桌面侧栏 */}
-        <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto pt-10 lg:block">
+        <aside className="scrollbar-none sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto pb-6 pt-10 lg:block">
           <Sidebar active={active} />
         </aside>
 
         <div className="min-w-0 flex-1 pb-8 pt-8 lg:pt-10">
           {/* 文档页头 */}
-          <header className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 sm:p-8">
+          <header className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 shadow-[var(--shadow-card)] sm:p-8">
             <div
               aria-hidden
               className="blueprint pointer-events-none absolute inset-0 opacity-40"
@@ -105,9 +140,13 @@ export default function Docs({ route }: { route: Route }) {
               aria-hidden
               className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand/25 blur-3xl"
             />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-24 -left-10 h-48 w-48 rounded-full bg-brand-2/10 blur-3xl"
+            />
             <div className="relative">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[0.7rem] text-faint">
-                <a href="#/" className="hover:text-brand-2">
+                <a href="#/" className="transition-colors hover:text-brand-2">
                   首页
                 </a>
                 <span aria-hidden>/</span>
@@ -118,7 +157,7 @@ export default function Docs({ route }: { route: Route }) {
               <h1 className="mt-3 font-display text-[2rem] font-bold tracking-tight text-ink-strong md:text-[2.5rem]">
                 Zod <span className="grad-text">API 参考</span>
               </h1>
-              <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-[1.85] text-muted">
+              <p className="mt-2.5 max-w-[62ch] text-pretty text-[0.95rem] leading-[1.85] text-muted">
                 以 TypeScript 为先的 schema 校验库。从基础类型到 AOT 编译、布尔快检、JSON
                 Schema 导入与 Zod Mini，示例可运行。
               </p>
@@ -128,7 +167,7 @@ export default function Docs({ route }: { route: Route }) {
                 <span className="chip">同步上游 v{DOCS_VERSION}</span>
                 <a
                   href="#playground"
-                  className="chip !border-brand/30 !text-brand-2 transition-colors hover:!border-brand"
+                  className="chip !border-brand/30 !text-brand-2 hover:!bg-wash"
                 >
                   去演练场试试 →
                 </a>
@@ -141,25 +180,52 @@ export default function Docs({ route }: { route: Route }) {
             <button
               type="button"
               onClick={() => setTocOpen((v) => !v)}
-              className="mb-4 flex w-full items-center justify-between rounded-xl border border-line bg-panel px-4 py-3 text-[0.9rem] font-medium text-ink-strong"
               aria-expanded={tocOpen}
+              aria-controls="mobile-toc"
+              className="flex w-full items-center justify-between rounded-xl border border-line bg-panel px-4 py-3 text-[0.9rem] font-medium text-ink-strong transition-colors hover:border-brand/40"
             >
               <span className="flex items-center gap-2">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path
+                    d="M4 6h16M4 12h10M4 18h13"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
                 文档目录
+                <span className="font-mono text-[0.68rem] font-normal text-faint">
+                  {sectionCount} 节
+                </span>
               </span>
-              <span className="font-mono text-[0.7rem] text-faint">
-                {tocOpen ? "收起" : "展开"}
-              </span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+                className={`text-faint transition-transform duration-200 ${
+                  tocOpen ? "rotate-180" : ""
+                }`}
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
             {tocOpen && (
-              <div className="mb-6 rounded-xl border border-line bg-panel p-4">
+              <div
+                id="mobile-toc"
+                className="mt-3 rounded-xl border border-line bg-panel p-4"
+              >
                 <Sidebar active={active} onNavigate={() => setTocOpen(false)} />
               </div>
             )}
-            <GroupChips />
+            <GroupChips onNavigate={() => setTocOpen(false)} />
           </div>
 
           {/* 正文 */}
@@ -185,6 +251,7 @@ export default function Docs({ route }: { route: Route }) {
         </div>
       </div>
 
+      <BackToTop />
       <Footer />
     </main>
   );
