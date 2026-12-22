@@ -120,7 +120,7 @@ export default function Docs({ route }: { route: Route }) {
               </h1>
               <p className="mt-2.5 max-w-[62ch] text-[0.95rem] leading-[1.85] text-muted">
                 以 TypeScript 为先的 schema 校验库。从基础类型到 AOT 编译、布尔快检、JSON
-                Schema 导入与 Zod Mini，全部中文整理，示例可运行。
+                Schema 导入与 Zod Mini，示例可运行。
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="chip">{GROUPS.length} 个分组</span>

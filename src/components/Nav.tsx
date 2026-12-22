@@ -66,9 +66,6 @@ export default function Nav({ route }: { route: Route }) {
           <span className="font-display text-[1.3rem] font-bold leading-none tracking-tight text-ink-strong">
             Zod
           </span>
-          <span className="hidden rounded-full border border-line bg-panel-2 px-2 py-0.5 font-mono text-[0.64rem] text-muted sm:inline-block">
-            中文
-          </span>
         </a>
 
         <nav aria-label="主要导航" className="ml-6 hidden items-center gap-1 md:flex">

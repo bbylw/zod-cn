@@ -47,12 +47,9 @@ export default function Footer() {
             <span className="font-display text-[1.25rem] font-bold tracking-tight text-ink-strong">
               Zod
             </span>
-            <span className="rounded-full border border-line bg-panel-2 px-2 py-0.5 font-mono text-[0.66rem] text-muted">
-              中文文档
-            </span>
           </div>
           <p className="mt-4 max-w-[42ch] text-[0.88rem] leading-[1.85] text-muted">
-            中文译文整理自 zod.dev 官方文档，同步上游{" "}
+            内容整理自 zod.dev 官方文档，同步上游{" "}
             <span className="font-mono text-ink-strong">v{DOCS_VERSION}</span>
             。Zod 由 Colin McDonnell 与社区创作，以 MIT 协议发布。
           </p>
@@ -89,7 +86,7 @@ export default function Footer() {
       </div>
       <div className="relative border-t border-line">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-5 font-mono text-[0.7rem] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>© 2026 Zod 中文文档 · 仅作学习交流</span>
+          <span>© 2026 Zod · 仅作学习交流</span>
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-ok" />
             上游版本 v{DOCS_VERSION} · 已同步

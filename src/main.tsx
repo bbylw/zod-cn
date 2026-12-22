@@ -1,4 +1,4 @@
-// Zod 中文文档 · 类型蓝图
+// Zod 文档站 · 类型蓝图
 // Latin 展示/正文用 Space Grotesk Variable，CJK 落到思源黑体 Noto Sans SC，
 // 代码用 JetBrains Mono Variable。
 import "@fontsource-variable/space-grotesk/wght.css";

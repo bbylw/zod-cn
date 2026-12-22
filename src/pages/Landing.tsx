@@ -126,8 +126,6 @@ function Hero() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-2" />
               </span>
               Zod {DOCS_VERSION} 已发布
-              <span className="text-faint">·</span>
-              <span className="text-ink-strong">中文文档已同步</span>
               <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </a>
           </FadeIn>
