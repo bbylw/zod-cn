@@ -65,7 +65,7 @@ const OneFish = Fish.extract(["Salmon"]);
         />
         <Note>
           旧版 <code>z.nativeEnum()</code> 已弃用，把 TS <code>enum</code> 直接交给{" "}
-          <code>z.enum()</code> 即可。
+          <code>z.enum()</code> 即可。数值 enum 的 <code>.options</code> 自 4.6 起不再包含反向映射值。
         </Note>
       </>
     ),

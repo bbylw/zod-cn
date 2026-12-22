@@ -5,12 +5,14 @@ type CodeBlockProps = {
   code: string;
   lang?: "typescript" | "json" | "bash";
   label?: string;
+  className?: string;
 };
 
 export default function CodeBlock({
   code,
   lang = "typescript",
   label,
+  className,
 }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const html = useMemo(() => highlight(code.trim(), lang), [code, lang]);
@@ -26,18 +28,22 @@ export default function CodeBlock({
   }
 
   return (
-    <figure className="my-5 code-surface overflow-hidden shadow-[var(--shadow-card)]">
-      <figcaption className="flex items-center justify-between border-b border-rule px-3.5 py-1.5">
-        <span className="flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.14em] text-ink-faint">
-          <span aria-hidden className="inline-block h-[7px] w-[7px] bg-cinnabar" />
-          {label ?? (lang === "bash" ? "shell" : lang)}
+    <figure className={`code-surface my-5 ${className ?? ""}`}>
+      <figcaption className="code-head">
+        <span className="flex items-center gap-2">
+          <span className="flex gap-1" aria-hidden>
+            <span className="h-2 w-2 rounded-full bg-[#ff5f7e]/80" />
+            <span className="h-2 w-2 rounded-full bg-[#ffb454]/80" />
+            <span className="h-2 w-2 rounded-full bg-[#3de09f]/80" />
+          </span>
+          <span className="ml-1">{label ?? (lang === "bash" ? "shell" : lang)}</span>
         </span>
         <button
           type="button"
           onClick={copy}
-          className="rounded-[3px] border border-rule px-2 py-0.5 font-mono text-2xs text-ink-muted transition-colors duration-200 hover:border-cinnabar hover:text-cinnabar active:translate-y-[1px]"
+          className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[0.68rem] text-[#a9bad8] transition-colors duration-150 hover:border-brand-2/60 hover:text-white active:translate-y-[1px]"
         >
-          {copied ? "已复制" : "复制"}
+          {copied ? "已复制 ✓" : "复制"}
         </button>
       </figcaption>
       <pre className="hljs">

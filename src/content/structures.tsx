@@ -50,8 +50,17 @@ const AllRequired = AllOptional.required();`}
           <code>.shape</code> 构造新对象开销更低。
         </Note>
         <P>
-          <code>z.deepPartial()</code> 可以逐层递归地把对象、数组、元组、联合、记录里的字段全部可选化；它对带细化的对象会抛错，也会把可辨识联合降级为普通联合。
+          <code>z.deepPartial(schema)</code> 可以逐层递归地把对象、数组、元组、联合、记录里的字段全部可选化；它对带细化的对象会抛错，也会把可辨识联合降级为普通联合。{" "}
+          <code>.exactPartial()</code> 则严格遵循 <code>exactOptionalPropertyTypes</code>：键可缺席，但显式传入{" "}
+          <code>undefined</code> 会被拒绝。
         </P>
+        <Code
+          code={`const Deep = z.deepPartial(Base);
+Deep.parse({}); // 通过，所有层级的键都可缺席
+
+const Exact = Base.exactPartial();
+Exact.parse({ age: undefined }); // 抛出`}
+        />
       </>
     ),
   },

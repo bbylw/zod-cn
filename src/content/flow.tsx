@@ -1,4 +1,4 @@
-import { P, Lead, Code, Sub, Ul, type Section } from "./kit";
+import { P, Lead, Code, Note, Sub, Ul, type Section } from "./kit";
 
 export const flowSections: Section[] = [
   {
@@ -186,6 +186,10 @@ const numWithCtx = z.number().catch((ctx) => {
 });
 numWithCtx.parse("hello"); // => 1`}
         />
+        <Note label="4.6">
+          传常量对象或数组时，兜底值现在会在每次失败解析时浅拷贝一份，与{" "}
+          <code>.default()</code> 一致，避免一次解析的修改污染后续结果。
+        </Note>
       </>
     ),
   },

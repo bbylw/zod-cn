@@ -11,12 +11,13 @@ export type Section = {
 export type Group = {
   id: string;
   label: string;
+  desc?: string;
   sections: Section[];
 };
 
 export function P({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 max-w-[68ch] text-[0.97rem] leading-[1.95] text-ink">
+    <p className="mt-4 max-w-[72ch] text-[0.95rem] leading-[1.92] text-ink">
       {children}
     </p>
   );
@@ -24,7 +25,7 @@ export function P({ children }: { children: ReactNode }) {
 
 export function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 max-w-[64ch] font-serif text-[1.05rem] leading-[2] text-ink-muted">
+    <p className="mt-4 max-w-[70ch] text-[1.02rem] leading-[1.9] text-muted">
       {children}
     </p>
   );
@@ -32,7 +33,11 @@ export function Lead({ children }: { children: ReactNode }) {
 
 export function Sub({ children }: { children: ReactNode }) {
   return (
-    <h4 className="mt-9 font-display text-[1.12rem] font-bold text-ink-strong">
+    <h4 className="mt-9 flex items-center gap-2.5 font-display text-[1.04rem] font-bold text-ink-strong">
+      <span
+        aria-hidden
+        className="inline-block h-4 w-1 rounded-full bg-gradient-to-b from-brand-2 to-brand"
+      />
       {children}
     </h4>
   );
@@ -46,11 +51,11 @@ export function Note({
   children: ReactNode;
 }) {
   return (
-    <aside className="my-5 max-w-[68ch] border-l-2 border-cinnabar bg-cinnabar-wash/60 px-4 py-3 text-[0.92rem] leading-[1.9] text-ink">
-      <span className="mr-2 inline-block -translate-y-[1px] select-none bg-cinnabar px-1.5 py-[1px] font-serif text-2xs font-bold text-raised">
+    <aside className="my-6 flex max-w-[72ch] gap-3 rounded-xl border border-brand/20 bg-wash p-4 text-[0.9rem] leading-[1.85] text-ink">
+      <span className="mt-0.5 inline-flex h-fit shrink-0 items-center rounded-md bg-gradient-to-br from-brand to-brand-2 px-1.5 py-0.5 font-mono text-[0.66rem] font-bold text-white">
         {label}
       </span>
-      {children}
+      <div className="min-w-0">{children}</div>
     </aside>
   );
 }
@@ -69,17 +74,17 @@ export function Code({
 
 export function Ul({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="my-4 max-w-[68ch] space-y-1.5">
+    <ul className="my-5 max-w-[72ch] space-y-2.5">
       {items.map((item, i) => (
         <li
           key={i}
-          className="flex gap-2.5 text-[0.95rem] leading-[1.9] text-ink"
+          className="flex gap-3 text-[0.93rem] leading-[1.85] text-ink"
         >
           <span
             aria-hidden
-            className="mt-[0.85em] inline-block h-[5px] w-[5px] shrink-0 bg-cinnabar"
+            className="mt-[0.72em] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-brand-2 to-brand shadow-[0_0_8px_var(--brand)]"
           />
-          <span>{item}</span>
+          <span className="min-w-0">{item}</span>
         </li>
       ))}
     </ul>

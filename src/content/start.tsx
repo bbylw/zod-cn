@@ -36,7 +36,9 @@ console.log(data.name);`}
             <>极小体积：核心包仅 <code>2kb</code>（gzip 压缩后）</>,
             <>不可变 API：方法总是返回新的实例</>,
             <>简洁的接口，同时适用于 TypeScript 和纯 JavaScript</>,
-            <>内置 JSON Schema 转换，另有丰富生态</>,
+            <>内置 JSON Schema 双向转换，另有丰富生态</>,
+            <>AOT 编译 <code>z.compile()</code> 与布尔快检 <code>.validate()</code>（4.5 / 4.6 新增）</>,
+            <>独立轻量版本 <code>@zod/mini</code>，与主包同步发版</>,
           ]}
         />
       </>
@@ -49,10 +51,18 @@ console.log(data.name);`}
     body: (
       <>
         <P>
-          用你喜欢的包管理器安装。本文其余示例均以 <code>import * as z from "zod"</code>{" "}
+          用你喜欢的包管理器安装。本文其余示例均基于{" "}
+          <code>zod@^4.6.7</code>，并以 <code>import * as z from "zod"</code>{" "}
           为前提。
         </P>
-        <Code lang="bash" label="install" code={`npm install zod\n# 或\nbun add zod`} />
+        <Code
+          lang="bash"
+          label="install"
+          code={`npm install zod@^4.6.7\n# 或\nbun add zod@^4.6.7\n\n# 只需要函数式、极致体积的版本？\nnpm install @zod/mini`}
+        />
+        <Note label="版本">
+          当前上游最新稳定版为 <code>4.6.7</code>（2026-10-12）。本站文档与示例已同步至该版本。
+        </Note>
         <P>
           在开始解析之前，你需要先定义一个 schema。为便于说明，我们全程使用一个简单的「玩家」对象
           schema。
@@ -135,6 +145,21 @@ if (!result.success) {
         <Note>
           异步 schema 同样有对应的 <code>.safeParseAsync()</code>。
         </Note>
+        <Sub>只需要知道「对不对」</Sub>
+        <P>
+          如果不需要解析结果，只要一个布尔答案，用 <code>.validate()</code>：它不构造结果对象，也不聚合{" "}
+          <code>ZodError</code>，遇到第一个问题就短路。详见{" "}
+          <a href="#validate">布尔快检</a>。
+        </P>
+        <Code
+          code={`if (Player.validate(data)) {
+  data.username; // 类型已收窄为 string
+}`}
+        />
+        <Note label="4.6">
+          <code>safeParse()</code> 的 <code>error</code> 现在是惰性构造的，错误映射（全局、语言包、单 schema 的{" "}
+          <code>error</code>）会在首次读取 <code>result.error</code> 时运行，而不是在解析时。
+        </Note>
       </>
     ),
   },
@@ -198,6 +223,45 @@ CompiledPlayer.parse({ username: "billie", xp: 100 });`}
             <>带异步细化或转换的 schema 无法编译，<code>z.compile()</code> 会原样返回并继续使用普通解析器；传 <code>{"{ strict: true }"}</code> 可改为抛出 <code>ZodCompileAsyncError</code> / <code>ZodCompileUnsupportedError</code></>,
             <>输入无效时，细化与转换可能执行两次（快速通道一次、回退一次）</>,
             <>从已编译 schema 派生新 schema（<code>.refine()</code>、<code>.extend()</code> 等）得到的是未编译 schema，请对最终 schema 编译</>,
+          ]}
+        />
+        <P>
+          严格 CSP 环境禁止 <code>new Function</code>？可以先用外部工具生成解析器，再用{" "}
+          <a href="#with-parser">z.withParser()</a> 安装进 schema。
+        </P>
+      </>
+    ),
+  },
+  {
+    id: "validate",
+    title: "布尔快检",
+    api: "schema.validate() · z.validate()",
+    body: (
+      <>
+        <Lead>
+          Zod 4.6 新增的 <code>.validate()</code> 只回答「输入是否有效」。它不构造结果对象，不聚合完整问题列表，遇到第一个失败就短路返回，所以拒绝无效输入非常便宜。
+        </Lead>
+        <Code
+          code={`const Player = z.object({
+  username: z.string(),
+  xp: z.number(),
+});
+
+if (Player.validate(data)) {
+  data.username; // 收窄后的类型
+}
+
+// 独立函数形式，适用于 Zod Mini 与 Zod Core
+z.validate(z.string(), "hi"); // true
+z.validate(z.string(), 42);   // false`}
+        />
+        <Ul
+          items={[
+            <>返回类型是输入类型的类型守卫：<code>if (Player.validate(data))</code> 之后可直接访问字段</>,
+            <>未编译 schema 上比 <code>.safeParse().success</code> 最多快 5.9 倍</>,
+            <>配合 <code>z.compile()</code>，无效输入路径比 <code>.safeParse().success</code> 最多快 35 倍</>,
+            <>含异步细化或转换的 schema 请使用 <code>.validateAsync()</code> / <code>z.validateAsync()</code></>,
+            <>需要解析后的数据或完整错误时，仍应使用 <code>.parse()</code> / <code>.safeParse()</code></>,
           ]}
         />
       </>

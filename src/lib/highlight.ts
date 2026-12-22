@@ -9,8 +9,17 @@ hljs.registerLanguage("bash", bash);
 
 export function highlight(code: string, lang: string): string {
   if (lang === "bash" || lang === "sh") {
-    return hljs.highlight(code, { language: "bash" }).value;
+    return hljs.highlight(code, { language: "bash", ignoreIllegals: true }).value;
   }
-  // ts 代码块里夹注释示例常见，typescript 语法足够覆盖
-  return hljs.highlight(code, { language: "typescript" }).value;
+  if (lang === "json") {
+    try {
+      return hljs.highlight(code, { language: "json", ignoreIllegals: true }).value;
+    } catch {
+      // 非法 JSON 允许按纯文本显示
+    }
+  }
+  return hljs.highlight(code, {
+    language: "typescript",
+    ignoreIllegals: true,
+  }).value;
 }

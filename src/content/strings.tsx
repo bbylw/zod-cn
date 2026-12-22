@@ -103,6 +103,12 @@ handle.parse("  Billie "); // => "billie"`}
           <FormatTile name="信用卡" api="z.creditCard()">
             12 到 19 位数字并通过 Luhn 校验。
           </FormatTile>
+          <FormatTile name="IBAN" api="z.iban()">
+            电子格式 IBAN，并校验 ISO 7064 MOD 97-10 校验和（4.6 新增）。
+          </FormatTile>
+          <FormatTile name="货币代码" api="z.currencyCode()">
+            ISO 4217 三位货币代码，如 <code>"CNY"</code>、<code>"EUR"</code>（4.6.4 新增）。
+          </FormatTile>
           <FormatTile name="JWT" api="z.jwt()">
             校验 JSON Web Token 结构，<code>{"{ alg }"}</code> 限定算法字段。
           </FormatTile>
@@ -124,8 +130,18 @@ handle.parse("  Billie "); // => "billie"`}
 z.url().parse("https://zod.dev");       // => 通过
 
 z.iso.datetime({ offset: true }).parse("2026-08-29T12:00:00+08:00");
-z.uuid({ version: 4 }).parse("8a5c3f2e-1b4d-4c6e-9f0a-2b3c4d5e6f70");`}
+z.uuid({ version: 4 }).parse("8a5c3f2e-1b4d-4c6e-9f0a-2b3c4d5e6f70");
+
+// 4.6 新增：IBAN 与货币代码
+z.iban().parse("DE89370400440532013000"); // => 通过
+z.iban().parse("DE89370400440532013001"); // => 抛出：校验和错误
+z.currencyCode().parse("CNY");            // => "CNY"`}
         />
+        <Note label="4.6">
+          <code>z.url()</code> 改用 <code>URL.canParse()</code> 后拒绝无效地址约快 50 倍；{" "}
+          <code>z.emoji()</code> 现在拒绝 <code>"123"</code> 这类纯组件字符串；{" "}
+          <code>z.email()</code> 的正则去掉了前瞻但接受范围不变。
+        </Note>
       </>
     ),
   },
