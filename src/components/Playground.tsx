@@ -247,7 +247,7 @@ export default function Playground() {
                 onClick={() => pick(p.id)}
                 className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[0.8rem] font-medium transition-all duration-150 ${
                   p.id === presetId
-                    ? "bg-gradient-to-r from-brand to-brand-2 text-white shadow-[0_6px_16px_-8px_var(--brand)]"
+                    ? "bg-gradient-to-r from-brand to-brand-2 text-on-brand shadow-[0_6px_16px_-8px_var(--brand)]"
                     : "text-muted hover:bg-wash hover:text-ink-strong"
                 }`}
               >

@@ -139,7 +139,7 @@ function Hero() {
           </FadeIn>
 
           <FadeIn delay={0.12}>
-            <p className="mt-5 max-w-[46ch] text-pretty text-[1.02rem] leading-[1.85] text-muted md:text-[1.08rem]">
+            <p className="mt-5 max-w-[54ch] text-pretty text-[1.02rem] leading-[1.85] text-muted md:text-[1.08rem]">
               定义一次 schema，同时得到运行时校验与静态类型推断。零依赖、可提前编译，从表单到 API
               边界，一套模型管到底。
             </p>

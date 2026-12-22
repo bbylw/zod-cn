@@ -52,7 +52,7 @@ export function Note({
 }) {
   return (
     <aside className="my-6 flex max-w-[72ch] gap-3 rounded-xl border border-brand/20 bg-wash p-4 text-[0.9rem] leading-[1.85] text-ink">
-      <span className="mt-0.5 inline-flex h-fit shrink-0 items-center rounded-md bg-gradient-to-br from-brand to-brand-2 px-1.5 py-0.5 font-mono text-[0.66rem] font-bold text-white">
+      <span className="mt-0.5 inline-flex h-fit shrink-0 items-center rounded-md bg-gradient-to-br from-brand to-brand-2 px-1.5 py-0.5 font-mono text-[0.66rem] font-bold text-on-brand">
         {label}
       </span>
       <div className="min-w-0">{children}</div>

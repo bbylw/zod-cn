@@ -5,7 +5,7 @@
 
 /* ============================================================
    类型蓝图 · 设计令牌
-   深空蓝黑画布 + 电光蓝/青色渐变 + 网格蓝图纹理
+   暖纸/深褐画布 + 陶土橙/琥珀金/玫红渐变 + 网格蓝图纹理
    明暗两套共用语义变量，只在 :root / .dark 覆盖
    ============================================================ */
 @theme {
@@ -59,95 +59,95 @@
 :root {
   color-scheme: light;
 
-  --canvas: #f4f7fc;
-  --canvas-2: #eaf0fa;
-  --panel: #ffffff;
-  --panel-2: #f8fafd;
+  --canvas: #f8f2e9;
+  --canvas-2: #f2e8da;
+  --panel: #fffdf8;
+  --panel-2: #fbf5ec;
 
-  --line: #dde5f1;
-  --line-strong: #c4d1e5;
+  --line: #e9dcc8;
+  --line-strong: #d5c0a3;
 
-  --ink: #34415a;
-  --ink-strong: #0a1222;
-  --muted: #5a6982;
-  --faint: #77869f;
+  --ink: #4a392b;
+  --ink-strong: #24150b;
+  --muted: #75604d;
+  --faint: #836e59;
 
-  --brand: #2f5cf0;
-  --brand-2: #0e9fe6;
-  --brand-3: #7a5cff;
+  --brand: #c2410c;
+  --brand-2: #b45309;
+  --brand-3: #be123c;
   --on-brand: #ffffff;
   --wash: color-mix(in srgb, var(--brand) 8%, transparent);
   --wash-2: color-mix(in srgb, var(--brand-2) 10%, transparent);
 
-  --ok: #0d9b63;
-  --ok-wash: #e3f7ee;
-  --err: #d92d50;
-  --err-wash: #fdeaee;
-  --warn: #b26b00;
+  --ok: #3f6f2a;
+  --ok-wash: #eef5e7;
+  --err: #be123c;
+  --err-wash: #fceef0;
+  --warn: #b45309;
 
-  --glass: rgba(255, 255, 255, 0.72);
-  --code-bg: #0b1220;
-  --code-fg: #d7e2f5;
-  --code-line: rgba(140, 170, 255, 0.16);
-  --code-head: rgba(13, 22, 40, 0.92);
+  --glass: rgba(255, 250, 242, 0.76);
+  --code-bg: #1d140d;
+  --code-fg: #f0e2d0;
+  --code-line: rgba(255, 190, 130, 0.16);
+  --code-head: rgba(30, 20, 13, 0.94);
 
-  --code-key: #7aa2ff;
-  --code-str: #6fe3b0;
-  --code-num: #ffb86b;
-  --code-com: #6b7c99;
-  --code-fn: #67d8ff;
-  --code-punc: #93a4c0;
+  --code-key: #ff9e6d;
+  --code-str: #b8d99a;
+  --code-num: #ffd166;
+  --code-com: #9c8672;
+  --code-fn: #ffcb8e;
+  --code-punc: #b9a48f;
 
-  --shadow-card: 0 1px 2px rgba(10, 18, 34, 0.04),
-    0 18px 40px -26px rgba(20, 45, 110, 0.32);
-  --shadow-float: 0 30px 80px -36px rgba(20, 45, 110, 0.45);
+  --shadow-card: 0 1px 2px rgba(73, 46, 22, 0.05),
+    0 18px 40px -26px rgba(120, 63, 20, 0.28);
+  --shadow-float: 0 30px 80px -36px rgba(102, 54, 18, 0.42);
 }
 
 .dark {
   color-scheme: dark;
 
-  --canvas: #05070d;
-  --canvas-2: #090e19;
-  --panel: #0c1220;
-  --panel-2: #101828;
+  --canvas: #100b07;
+  --canvas-2: #17100a;
+  --panel: #1c140d;
+  --panel-2: #251a11;
 
-  --line: rgba(133, 168, 255, 0.14);
-  --line-strong: rgba(133, 168, 255, 0.28);
+  --line: rgba(255, 194, 138, 0.14);
+  --line-strong: rgba(255, 194, 138, 0.28);
 
-  --ink: #bccbe3;
-  --ink-strong: #f3f7ff;
-  --muted: #8c9ebb;
-  --faint: #697b9b;
+  --ink: #ddcbb8;
+  --ink-strong: #fff5e8;
+  --muted: #b19c87;
+  --faint: #917c68;
 
-  --brand: #5b86ff;
-  --brand-2: #45c8ff;
-  --brand-3: #a07bff;
-  --on-brand: #04070f;
+  --brand: #fb923c;
+  --brand-2: #fbbf24;
+  --brand-3: #fb7185;
+  --on-brand: #1c0f05;
   --wash: color-mix(in srgb, var(--brand) 13%, transparent);
   --wash-2: color-mix(in srgb, var(--brand-2) 12%, transparent);
 
-  --ok: #3de09f;
-  --ok-wash: rgba(61, 224, 159, 0.1);
-  --err: #ff5f7e;
-  --err-wash: rgba(255, 95, 126, 0.1);
-  --warn: #ffb454;
+  --ok: #8fdc7a;
+  --ok-wash: rgba(143, 220, 122, 0.1);
+  --err: #fb7185;
+  --err-wash: rgba(251, 113, 133, 0.1);
+  --warn: #fbbf24;
 
-  --glass: rgba(7, 11, 20, 0.72);
-  --code-bg: #070b14;
-  --code-fg: #d7e2f5;
-  --code-line: rgba(133, 168, 255, 0.16);
-  --code-head: rgba(10, 16, 30, 0.95);
+  --glass: rgba(16, 11, 7, 0.74);
+  --code-bg: #140d08;
+  --code-fg: #f0e2d0;
+  --code-line: rgba(255, 190, 130, 0.16);
+  --code-head: rgba(24, 16, 10, 0.95);
 
-  --code-key: #86a9ff;
-  --code-str: #6fe3b0;
-  --code-num: #ffbd7a;
-  --code-com: #5f7191;
-  --code-fn: #64d6ff;
-  --code-punc: #8fa2c2;
+  --code-key: #ff9e6d;
+  --code-str: #b8d99a;
+  --code-num: #ffd166;
+  --code-com: #8f7a66;
+  --code-fn: #ffc98f;
+  --code-punc: #b7a28e;
 
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03),
-    0 24px 60px -30px rgba(0, 0, 0, 0.85);
-  --shadow-float: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
+    0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  --shadow-float: 0 40px 100px -40px rgba(0, 0, 0, 0.92);
 }
 
 @theme inline {
@@ -201,7 +201,7 @@ body {
 
 ::selection {
   background: color-mix(in srgb, var(--brand) 75%, transparent);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .scrollbar-none {
@@ -397,7 +397,7 @@ a.chip:hover {
   border-radius: 12px;
   font-weight: 700;
   font-size: 0.95rem;
-  color: #fff;
+  color: var(--on-brand);
   background: linear-gradient(120deg, var(--brand) 0%, var(--brand-2) 100%);
   box-shadow:
     0 10px 30px -12px color-mix(in srgb, var(--brand) 70%, transparent),
@@ -463,7 +463,7 @@ a.chip:hover {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
-  color: #8fa2c2;
+  color: #d8bfa3;
 }
 
 pre.hljs {
@@ -477,13 +477,13 @@ pre.hljs {
   color: var(--code-fg);
   tab-size: 2;
   scrollbar-width: thin;
-  scrollbar-color: rgba(140, 170, 255, 0.28) transparent;
+  scrollbar-color: rgba(255, 190, 130, 0.28) transparent;
 }
 pre.hljs::-webkit-scrollbar {
   height: 6px;
 }
 pre.hljs::-webkit-scrollbar-thumb {
-  background: rgba(140, 170, 255, 0.28);
+  background: rgba(255, 190, 130, 0.28);
   border: 0;
 }
 .hljs-keyword,
