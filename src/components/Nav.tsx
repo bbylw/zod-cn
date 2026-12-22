@@ -222,10 +222,7 @@ export default function Nav({ route }: { route: Route }) {
                 rel="noreferrer"
                 className="flex items-center justify-between rounded-lg px-3 py-2.5 text-[0.95rem] text-muted"
               >
-                GitHub 仓库
-                <span aria-hidden className="font-mono text-[0.75rem]">
-                  ↗
-                </span>
+                GitHub
               </a>
             </li>
           </ul>

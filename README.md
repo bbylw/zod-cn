@@ -31,7 +31,7 @@
 <br/>
 <br/>
 
-### [阅读文档 →](https://zod.dev/api)
+### [阅读文档](https://zod.dev/api)
 
 <br/>
 <br/>

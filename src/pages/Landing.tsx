@@ -126,7 +126,6 @@ function Hero() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-2" />
               </span>
               Zod {DOCS_VERSION} 已发布
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
             </a>
           </FadeIn>
 
@@ -275,7 +274,6 @@ function Features() {
         </div>
         <a href="#/docs/what-is-zod" className="btn-ghost !h-10 shrink-0 !text-[0.86rem]">
           阅读文档
-          <span aria-hidden>→</span>
         </a>
       </Reveal>
 
@@ -583,7 +581,6 @@ function Latest() {
             className="btn-ghost !h-10 !text-[0.86rem]"
           >
             查看完整更新日志
-            <span aria-hidden>→</span>
           </a>
         </Reveal>
 
@@ -613,12 +610,6 @@ function Latest() {
                 </p>
                 <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[0.8rem] font-medium text-brand dark:text-brand-2">
                   阅读文档
-                  <span
-                    aria-hidden
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
                 </span>
               </a>
             </Reveal>
@@ -664,7 +655,7 @@ function CtaBand() {
               rel="noreferrer"
               className="btn-ghost"
             >
-              GitHub 仓库 ↗
+              GitHub
             </a>
           </div>
         </div>

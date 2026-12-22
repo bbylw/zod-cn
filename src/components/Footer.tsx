@@ -13,8 +13,8 @@ const LINKS = [
   {
     title: "官方资源",
     items: [
-      { label: "英文原版文档", href: "https://zod.dev/api" },
-      { label: "GitHub 仓库", href: UPSTREAM_REPO },
+      { label: "英文文档", href: "https://zod.dev/api" },
+      { label: "GitHub", href: UPSTREAM_REPO },
       { label: "npm 页面", href: "https://www.npmjs.com/package/zod" },
       { label: "Zod 4.6 发布说明", href: "https://zod.dev/blog/zod-4-6" },
     ],
@@ -80,11 +80,6 @@ export default function Footer() {
                         : {})}
                     >
                       {item.label}
-                      {external && (
-                        <span aria-hidden className="text-[0.7rem] text-faint">
-                          ↗
-                        </span>
-                      )}
                     </a>
                   </li>
                 );

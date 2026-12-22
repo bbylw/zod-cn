@@ -169,7 +169,7 @@ export default function Docs({ route }: { route: Route }) {
                   href="#playground"
                   className="chip !border-brand/30 !text-brand-2 hover:!bg-wash"
                 >
-                  去演练场试试 →
+                  去演练场试试
                 </a>
               </div>
             </div>
